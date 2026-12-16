@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mochila em Dia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="topo">
+      <div class="marca">
+        <span class="selo">M</span>
+        <div>
+          <strong>Mochila em Dia</strong>
+          <small id="hoje"></small>
+        </div>
+      </div>
+      <nav>
+        <button class="aba ativa" data-tela="tarefas">Tarefas</button>
+        <button class="aba" data-tela="materias">Matérias</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p id="mensagem" class="mensagem" hidden></p>
+
+    <!-- tela de tarefas -->
+    <section id="tela-tarefas">
+      <div class="resumo">
+        <div class="numero atrasada"><b id="n-atrasadas">0</b><span>atrasadas</span></div>
+        <div class="numero hoje"><b id="n-hoje">0</b><span>para hoje</span></div>
+        <div class="numero"><b id="n-semana">0</b><span>nos próximos 7 dias</span></div>
+        <div class="numero concluida"><b id="n-concluidas">0</b><span>concluídas</span></div>
+      </div>
+
+      <form id="form-tarefa" class="caixa">
+        <h2 id="titulo-form">Nova tarefa</h2>
+        <div class="linha">
+          <label class="grande">O que precisa ser feito
+            <input type="text" id="tarefa-titulo" maxlength="120" placeholder="Exercícios de frações, página 42" required>
+          </label>
+          <label>Matéria
+            <select id="tarefa-materia" required></select>
+          </label>
+          <label>Tipo
+            <select id="tarefa-tipo">
+              <option value="tarefa">Tarefa</option>
+              <option value="prova">Prova</option>
+              <option value="trabalho">Trabalho</option>
+            </select>
+          </label>
+          <label>Entrega
+            <input type="date" id="tarefa-data" required>
+          </label>
+        </div>
+        <label>Detalhes (opcional)
+          <input type="text" id="tarefa-descricao" maxlength="500" placeholder="Levar régua e compasso">
+        </label>
+        <div class="botoes">
+          <button type="submit" class="principal" id="botao-salvar">Adicionar tarefa</button>
+          <button type="button" id="botao-cancelar" hidden>Cancelar edição</button>
+        </div>
+      </form>
+
+      <div class="filtro">
+        <h2>Tarefas</h2>
+        <label>Mostrar
+          <select id="filtro-materia"></select>
+        </label>
+      </div>
+
+      <div id="lista-tarefas" class="cards"></div>
+    </section>
+
+    <!-- tela de matérias -->
+    <section id="tela-materias" hidden>
+      <form id="form-materia" class="caixa">
+        <h2>Nova matéria</h2>
+        <div class="linha">
+          <label class="grande">Nome
+            <input type="text" id="materia-nome" maxlength="60" placeholder="Matemática" required>
+          </label>
+          <label class="grande">Professor(a) (opcional)
+            <input type="text" id="materia-professor" maxlength="80" placeholder="Prof. Ana">
+          </label>
+          <label>Cor
+            <input type="color" id="materia-cor" value="#3b6fd4">
+          </label>
+        </div>
+        <div class="botoes">
+          <button type="submit" class="principal">Adicionar matéria</button>
+        </div>
+      </form>
+
+      <div id="lista-materias" class="cards"></div>
+    </section>
+  </main>
+
+  <footer>
+    Trabalho de MVP da sprint Desenvolvimento Full Stack Básico ·
+    <a id="link-docs" href="#" target="_blank">Documentação da API</a>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
