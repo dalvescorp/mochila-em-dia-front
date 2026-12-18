@@ -78,7 +78,7 @@
     <!-- tela de matérias -->
     <section id="tela-materias" hidden>
       <form id="form-materia" class="caixa">
-        <h2>Nova matéria</h2>
+        <h2 id="titulo-form-materia">Nova matéria</h2>
         <div class="linha">
           <label class="grande">Nome
             <input type="text" id="materia-nome" maxlength="60" placeholder="Matemática" required>
@@ -91,7 +91,8 @@
           </label>
         </div>
         <div class="botoes">
-          <button type="submit" class="principal">Adicionar matéria</button>
+          <button type="submit" class="principal" id="botao-salvar-materia">Adicionar matéria</button>
+          <button type="button" id="botao-cancelar-materia" hidden>Cancelar edição</button>
         </div>
       </form>
 

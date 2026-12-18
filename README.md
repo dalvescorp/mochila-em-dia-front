@@ -19,7 +19,7 @@ Se a API estiver em outro endereço, troque a constante `API` na primeira linha 
 
 ## O que dá para fazer
 
-- Cadastrar e remover matérias, cada uma com a sua cor
+- Cadastrar, editar e remover matérias, cada uma com a sua cor
 - Cadastrar tarefas, provas e trabalhos com data de entrega
 - Editar uma tarefa, marcar como concluída ou reabrir
 - Filtrar as tarefas por matéria

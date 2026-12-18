@@ -3,6 +3,7 @@ const API = 'http://127.0.0.1:5000';
 let materias = [];
 let tarefas = [];
 let editando = null; // id da tarefa que está sendo editada
+let editandoMateria = null; // id da matéria que está sendo editada
 
 /* Faz a chamada para a API e devolve o JSON */
 async function chamar(metodo, rota, corpo) {
@@ -154,6 +155,7 @@ function mostrarMaterias() {
       <p class="prazo"><b>${m.pendentes}</b> pendentes de ${m.total_tarefas} tarefas</p>
       <div class="card-acoes">
         <button class="ver">Ver tarefas</button>
+        <button class="editar">Editar</button>
         <button class="remover">Remover</button>
       </div>`;
 
@@ -165,6 +167,7 @@ function mostrarMaterias() {
       trocarTela('tarefas');
       carregar();
     };
+    card.querySelector('.editar').onclick = () => editarMateria(m);
     card.querySelector('.remover').onclick = () => removerMateria(m);
     lista.appendChild(card);
   });
@@ -250,24 +253,54 @@ async function removerTarefa(t) {
 
 async function salvarMateria(evento) {
   evento.preventDefault();
+
+  const materia = {
+    nome: document.getElementById('materia-nome').value,
+    professor: document.getElementById('materia-professor').value,
+    cor: document.getElementById('materia-cor').value
+  };
+
   try {
-    await chamar('POST', '/materia', {
-      nome: document.getElementById('materia-nome').value,
-      professor: document.getElementById('materia-professor').value,
-      cor: document.getElementById('materia-cor').value
-    });
-    document.getElementById('form-materia').reset();
-    avisar('Matéria adicionada.');
+    if (editandoMateria) {
+      materia.id = editandoMateria;
+      await chamar('PUT', '/materia', materia);
+      avisar('Matéria atualizada.');
+    } else {
+      await chamar('POST', '/materia', materia);
+      avisar('Matéria adicionada.');
+    }
+    limparFormMateria();
     carregar();
   } catch (erro) {
     avisar(erro.message, true);
   }
 }
 
+function editarMateria(m) {
+  editandoMateria = m.id;
+  document.getElementById('materia-nome').value = m.nome;
+  document.getElementById('materia-professor').value = m.professor || '';
+  document.getElementById('materia-cor').value = m.cor;
+
+  document.getElementById('titulo-form-materia').textContent = 'Editando matéria';
+  document.getElementById('botao-salvar-materia').textContent = 'Salvar alterações';
+  document.getElementById('botao-cancelar-materia').hidden = false;
+  document.getElementById('form-materia').scrollIntoView({ behavior: 'smooth' });
+}
+
+function limparFormMateria() {
+  editandoMateria = null;
+  document.getElementById('form-materia').reset();
+  document.getElementById('titulo-form-materia').textContent = 'Nova matéria';
+  document.getElementById('botao-salvar-materia').textContent = 'Adicionar matéria';
+  document.getElementById('botao-cancelar-materia').hidden = true;
+}
+
 async function removerMateria(m) {
   if (!confirm('Remover "' + m.nome + '" e as ' + m.total_tarefas + ' tarefas dela?')) return;
   try {
     await chamar('DELETE', '/materia?id=' + m.id);
+    if (editandoMateria === m.id) limparFormMateria();
     document.getElementById('filtro-materia').value = '';
     avisar('Matéria removida.');
     carregar();
@@ -292,6 +325,7 @@ document.querySelectorAll('.aba').forEach(aba => {
 document.getElementById('form-tarefa').onsubmit = salvarTarefa;
 document.getElementById('form-materia').onsubmit = salvarMateria;
 document.getElementById('botao-cancelar').onclick = limparFormTarefa;
+document.getElementById('botao-cancelar-materia').onclick = limparFormMateria;
 document.getElementById('filtro-materia').onchange = carregar;
 
 document.getElementById('link-docs').href = API + '/';
